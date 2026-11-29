@@ -1,62 +1,79 @@
 package models;
 
-/* Atributo	Tipo	Responsabilidade
-estados	Set<Integer>	Estados do autômato
-alfabeto	Set<Character>	Símbolos permitidos
-estadoInicial	int	Estado inicial
-estadosFinais	Set<Integer>	Estados finais
-transicoes	Map<Integer, Map<Character, Set<Integer>>>	Função de transição
-
-*/
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+
 public class Automato {
 
-    Set<Integer> estados = new HashSet<>();
+    private final Set<Integer> estados = new HashSet<>();
+    private final Set<Character> alfabeto = new HashSet<>();
+    private Integer estadoInicial;
+    private final Set<Integer> estadosFinais = new HashSet<>();
+    private final Map<Integer, Map<Character, Set<Integer>>> transicoes = new HashMap<>();
 
-    Set <Character> alfabeto = new HashSet<>();
-
-    int estadoInicial;
-
-    int estadosFinais;
-
-    Map<Integer,Map<Character, Set <Integer>>> transicoes = new HashMap<>();
-
-    public void adicionarTransicao(int estado) {
-
-
+    public void adicionarEstado(int estado) {
+        estados.add(estado);
     }
 
-    public void adicionarSimbolo(char character){
-
-
+    public void adicionarSimbolo(char simbolo) {
+        alfabeto.add(simbolo);
     }
 
-    public void definirEstadoInicial(int estadp){
-
-
+    public void definirEstadoInicial(int estado) {
+        validarEstado(estado);
+        estadoInicial = estado;
     }
 
-    public void adicionarEstadoFinal (int estado){
-
-
+    public void adicionarEstadoFinal(int estado) {
+        validarEstado(estado);
+        estadosFinais.add(estado);
     }
 
-    public void AdicionarTransicao (int origem, char simbolo , int destino){
+    public void adicionarTransicao(int origem, char simbolo, int destino) {
+        validarEstado(origem);
+        validarEstado(destino);
+        if (!alfabeto.contains(simbolo)) {
+            throw new IllegalArgumentException("Símbolo inexistente: " + simbolo);
+        }
 
-
+        transicoes
+                .computeIfAbsent(origem, k -> new HashMap<>())
+                .computeIfAbsent(simbolo, k -> new HashSet<>())
+                .add(destino);
     }
 
-
-    //no caso aqui provavelmente teria que criar uma interface
-    public void obterDestino (int estado , char simbolo){
-
-
+    public Set<Integer> obterDestino(int estado, char simbolo) {
+        return transicoes
+                .getOrDefault(estado, Map.of())
+                .getOrDefault(simbolo, Set.of());
     }
 
+    private void validarEstado(int estado) {
+        if (!estados.contains(estado)) {
+            throw new IllegalArgumentException("Estado inexistente: " + estado);
+        }
+    }
 
+    public Set<Integer> getEstados() {
+        return estados;
+    }
+
+    public Set<Character> getAlfabeto() {
+        return alfabeto;
+    }
+
+    public Integer getEstadoInicial() {
+        return estadoInicial;
+    }
+
+    public Set<Integer> getEstadosFinais() {
+        return estadosFinais;
+    }
+
+    public Map<Integer, Map<Character, Set<Integer>>> getTransicoes() {
+        return transicoes;
+    }
 }

@@ -14,6 +14,7 @@ Essa classe é opcional na implementação.
 Por quê? Porque a estrutura Map<Integer, Map<Character, Set<Integer>>> já consegue armazenar todas as transições.
 */
 
+//forma representativa da transicao,ja que a logica da aplicacao nao utiliza essa classe
 import lombok.Getter;
 import lombok.Setter;
 

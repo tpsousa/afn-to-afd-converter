@@ -1,44 +1,39 @@
 package models;
 
-import lombok.Getter;
-
-import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 
 public class EstadoAFD {
 
-    @Getter
-    int id;
+    private final int id;
+    private final Set<Integer> estadosOriginais;
 
-    Set<Integer> estadosOriginais = new HashSet<>();
-
-    public EstadoAFD () {}
-
-    public EstadoAFD (int id){
-
+    public EstadoAFD(int id, Set<Integer> estadosOriginais) {
         this.id = id;
+        this.estadosOriginais = Set.copyOf(estadosOriginais); // cópia imutável
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public Set<Integer> getEstadosOriginais() {
+        return estadosOriginais;
+    }
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        EstadoAFD estadoAFD = (EstadoAFD) o;
-        return getId() == estadoAFD.getId() && Objects.equals(estadosOriginais, estadoAFD.estadosOriginais);
+        if (this == o) return true;
+        if (!(o instanceof EstadoAFD outro)) return false;
+        return estadosOriginais.equals(outro.estadosOriginais);
     }
 
     @Override
     public int hashCode() {
-        return super.hashCode();
+        return estadosOriginais.hashCode();
     }
 
     @Override
     public String toString() {
-        return "EstadoAFD{" +
-                "id=" + id +
-                ", estadosOriginais=" + estadosOriginais +
-                '}';
+        return "q" + id + " = " + estadosOriginais;
     }
 }
-
