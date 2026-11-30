@@ -1,0 +1,33 @@
+
+estrutura do input para o afn :
+Teste 1: palavras que terminam em ab
+Linha	O que significa
+3	O AFN tem 3 estados: 0, 1 e 2 (a contagem começa em zero)
+ab	O alfabeto tem os símbolos a e b
+0	O estado inicial é o 0
+2 (a que vem logo após o 0)	O estado final é o 2
+0 a 0	Do estado 0, lendo a, pode continuar no 0
+0 a 1	Do estado 0, lendo a, também pode ir para o 1
+0 b 0	Do estado 0, lendo b, continua no 0
+1 b 2	Do estado 1, lendo b, vai para o 2
+fim	Encerra o cadastro das transições
+
+teste 1 :
+3
+ab
+0
+2
+0 a 0
+0 a 1
+0 b 0
+1 b 2
+fim
+
+teste 2 :
+
+2
+ab
+0
+1
+0 a 1
+fim
